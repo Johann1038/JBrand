@@ -3,49 +3,61 @@ import { PayPalButtons, usePayPalScriptReducer } from '@paypal/react-paypal-js';
 import { useCart } from '../context/CartContext';
 import styles from './CheckoutModal.module.css';
 
-// ⚙️ Update this if your gateway uses different endpoint paths
 const GATEWAY_URL = 'https://payment-w1qr.onrender.com';
+// ⚙️ Paste your gateway X-API-Key from Render environment variables
+const GATEWAY_API_KEY = 'prod-secret-abc123';
 
 export default function CheckoutModal() {
   const { cart, cartTotal, checkoutOpen, setCheckoutOpen, clearCart } = useCart();
   const [{ isPending }] = usePayPalScriptReducer();
-  const [status, setStatus] = useState(null); // null | 'success' | 'error'
+  const [status, setStatus] = useState(null);
   const [orderId, setOrderId] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
 
   useEffect(() => {
     if (!checkoutOpen) {
       setStatus(null);
       setOrderId('');
+      setErrorMsg('');
     }
   }, [checkoutOpen]);
 
   const close = () => setCheckoutOpen(false);
 
   const createOrder = async () => {
-    const res = await fetch(`${GATEWAY_URL}/create-order`, {
+    const res = await fetch(`${GATEWAY_URL}/orders`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'X-API-Key': GATEWAY_API_KEY,
+      },
       body: JSON.stringify({
         amount: cartTotal.toFixed(2),
         currency: 'USD',
         items: cart.map(i => ({
           name: i.name,
           quantity: i.qty,
-          unit_amount: { currency_code: 'USD', value: i.price.toFixed(2) },
+          price: i.price.toFixed(2),
         })),
       }),
     });
-    if (!res.ok) throw new Error('Failed to create order');
     const data = await res.json();
-    return data.id; // gateway must return { id: "ORDER_ID" }
+    console.log('createOrder response:', data);
+    if (!res.ok) throw new Error(data.error || 'Failed to create order');
+    return data.id;
   };
 
   const onApprove = async (data) => {
-    const res = await fetch(`${GATEWAY_URL}/capture-order/${data.orderID}`, {
+    const res = await fetch(`${GATEWAY_URL}/orders/${data.orderID}/capture`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'X-API-Key': GATEWAY_API_KEY,
+      },
     });
-    if (!res.ok) throw new Error('Failed to capture');
+    const result = await res.json();
+    console.log('capture response:', result);
+    if (!res.ok) throw new Error(result.error || 'Failed to capture');
     setOrderId(data.orderID);
     setStatus('success');
     clearCart();
@@ -53,6 +65,7 @@ export default function CheckoutModal() {
 
   const onError = (err) => {
     console.error('PayPal error:', err);
+    setErrorMsg(err?.message || 'Unknown error');
     setStatus('error');
   };
 
@@ -86,6 +99,7 @@ export default function CheckoutModal() {
         ) : status === 'error' ? (
           <div className={styles.error}>
             ❌ Payment failed. Please try again.
+            {errorMsg && <><br/><small style={{opacity:.7}}>{errorMsg}</small></>}
           </div>
         ) : (
           <div className={styles.paypalSection}>
