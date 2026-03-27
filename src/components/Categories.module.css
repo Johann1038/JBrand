@@ -1,0 +1,51 @@
+.section {
+  padding: 100px 60px;
+  background: var(--bg2);
+}
+
+.title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+  letter-spacing: 3px;
+  margin-bottom: 40px;
+  color: var(--white);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.card {
+  cursor: pointer;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: border-color .2s;
+}
+
+.card:hover { border-color: var(--accent); }
+.card:hover .img { transform: scale(1.05); }
+.card:hover span { color: var(--accent); }
+
+.img {
+  height: 260px;
+  transition: transform .4s ease;
+}
+
+.card span {
+  display: block;
+  padding: 14px 18px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: var(--bg3);
+  color: var(--text-muted);
+  transition: color .2s;
+}
+
+@media (max-width: 900px) {
+  .section { padding: 60px 24px; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}

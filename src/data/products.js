@@ -1,0 +1,18 @@
+export const products = [
+  { id: 1,  name: 'Core Tee',         category: 'men',         price: 29.99,  badge: 'New',  emoji: '👕' },
+  { id: 2,  name: 'Shadow Tee',       category: 'men',         price: 34.99,  badge: null,   emoji: '👕' },
+  { id: 3,  name: 'Arch Hoodie',      category: 'hoodies',     price: 79.99,  badge: 'Hot',  emoji: '🧥' },
+  { id: 4,  name: 'Void Hoodie',      category: 'hoodies',     price: 84.99,  badge: null,   emoji: '🧥' },
+  { id: 5,  name: 'Slim Cargo',       category: 'men',         price: 64.99,  badge: null,   emoji: '👖' },
+  { id: 6,  name: 'Wide Leg Pant',    category: 'women',       price: 59.99,  badge: 'New',  emoji: '👖' },
+  { id: 7,  name: 'Crop Tee',         category: 'women',       price: 27.99,  badge: null,   emoji: '👕' },
+  { id: 8,  name: 'Ribbed Tank',      category: 'women',       price: 24.99,  badge: null,   emoji: '👕' },
+  { id: 9,  name: 'Oversized Jacket', category: 'men',         price: 119.99, badge: 'Hot',  emoji: '🧥' },
+  { id: 10, name: 'Bomber Jacket',    category: 'women',       price: 109.99, badge: null,   emoji: '🧥' },
+  { id: 11, name: 'Logo Cap',         category: 'accessories', price: 29.99,  badge: null,   emoji: '🧢' },
+  { id: 12, name: 'Chain Necklace',   category: 'accessories', price: 39.99,  badge: 'New',  emoji: '📿' },
+  { id: 13, name: 'Crossbody Bag',    category: 'accessories', price: 54.99,  badge: null,   emoji: '👜' },
+  { id: 14, name: 'Beanie',           category: 'accessories', price: 22.99,  badge: null,   emoji: '🧢' },
+  { id: 15, name: 'Zip Hoodie',       category: 'hoodies',     price: 89.99,  badge: null,   emoji: '🧥' },
+  { id: 16, name: 'Minimal Dress',    category: 'women',       price: 74.99,  badge: 'New',  emoji: '👗' },
+];

@@ -1,0 +1,104 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  width: 100%;
+  max-width: 480px;
+  padding: 40px;
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.close {
+  position: absolute;
+  top: 16px; right: 20px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 28px;
+  cursor: pointer;
+  line-height: 1;
+  transition: color .2s;
+}
+.close:hover { color: var(--white); }
+
+.title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+  color: var(--white);
+}
+
+.summary {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  padding: 20px;
+  margin-bottom: 28px;
+}
+.line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  padding: 6px 0;
+  color: var(--text-muted);
+}
+.totalLine {
+  border-top: 1px solid var(--border);
+  margin-top: 10px;
+  padding-top: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--white);
+}
+.totalLine span:last-child { color: var(--accent); }
+
+.paypalSection {}
+.secureNote {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: 16px;
+  letter-spacing: 0.5px;
+}
+.loading {
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 12px 0;
+}
+
+.success {
+  padding: 20px;
+  text-align: center;
+  background: rgba(80,200,80,0.1);
+  border: 1px solid rgba(80,200,80,0.3);
+  color: #6ee36e;
+  font-size: 15px;
+  line-height: 1.8;
+}
+.success small { opacity: .7; font-size: 12px; }
+
+.error {
+  padding: 20px;
+  text-align: center;
+  background: rgba(224,82,82,0.1);
+  border: 1px solid rgba(224,82,82,0.3);
+  color: var(--danger);
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .modal { padding: 28px 20px; }
+}
